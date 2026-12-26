@@ -1,5 +1,31 @@
 # 集成依据与取舍
 
+## 3.0.0 的协作、探索和查新设计
+
+以下记录每项公开工作的启发和本技能采用的做法。运行本技能无需连接这些系统。研究启发、工程实现与效果验证各有自己的证据范围。
+
+### 协作中的证据独立性
+
+Harness Bus 公开版本 `5e83ae4` 中，科研复核将主控意见与独立核查材料分开。调度实现按分支分别记录同步等待超时、仍在运行与失败，恢复逻辑保留中断信息。这里采用中性任务书、同主题续接、单独回执和按证据裁决。环境相关的模型排名、固定时限和渠道配置留给使用者的运行环境。代理返回和科学作业完成分别核验。[复核剧本](https://github.com/leaveWhite9088/harness-bus/blob/5e83ae4df38384c4088bdeec53f1593c6615ad7c/packages/agentd/cli/skill/references/playbooks.md#L73-L87) · [独立核查](https://github.com/leaveWhite9088/harness-bus/blob/5e83ae4df38384c4088bdeec53f1593c6615ad7c/packages/agentd/cli/skill/references/routing.md#L78-L85) · [派发与返回](https://github.com/leaveWhite9088/harness-bus/blob/5e83ae4df38384c4088bdeec53f1593c6615ad7c/packages/agentd/daemon/ops/run.mjs#L540-L656) · [中断恢复](https://github.com/leaveWhite9088/harness-bus/blob/5e83ae4df38384c4088bdeec53f1593c6615ad7c/packages/agentd/core/records/recovery.mjs)
+
+Google AI co-scientist 将生成、反思、比较、相似性分析、演化和综合评议交给不同角色。这里将它们作为按问题调用的职责。可先独立构思，再按机制和预测去重，成对比较要投入的方向。模型打分仅辅助安排验证，代理共享的材料可能造成相关错误。[Towards an AI co-scientist](https://arxiv.org/html/2502.18864v1)
+
+### 让搜索从失败中得到信息
+
+- AlphaEvolve 用可执行评估、逐级筛选和多样化候选库探索算法。FunSearch 也展示了并行搜索与维护候选多样性。这里保留不同机制、成本和适用条件下有价值的候选，只有便宜测试能代表目标时才据此淘汰。开放的理论问题仍需推导或反例。[AlphaEvolve](https://arxiv.org/html/2506.13131v1#S2.SS4) · [FunSearch](https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/)
+- 独立研究项目 DeepEvolve 在迭代中结合检索、提案、实现和评价。这里让异常结果触发针对性检索，先检查实现与原设想是否一致，再修改假设。沿用可检验的机制和信息差异来区分路线，代码长度或编辑距离仅反映表面变化。[DeepEvolve](https://arxiv.org/html/2510.06056v1#S3)
+
+### 查新与证据核验
+
+- 借鉴分阶段检索与按贡献逐项核对前作的方法，先广搜再回到原文，标明已覆盖、部分重合、存在差异和未知。结合 Ai2 的评估观察，将模型对提示词的敏感性纳入复核。现有研究主要聚焦特定论文集合，按领域选择比较轴和证据形式。[Idea Novelty Checker](https://aclanthology.org/2025.sdp-1.9/) · [ClaimNov 预印本](https://arxiv.org/html/2610.36511v1#S3) · [Ai2 的新颖性判断评估](https://allenai.org/blog/novelty-bench)
+- 参考 PaperBench 对复现工作逐项验收，以及 Science One 将事实主张绑定到实际产物的设计。决策只追溯关键比较，核对协议、选择过程、产物与覆盖，区分计划、执行、核验和可支持的主张。[PaperBench](https://openai.com/index/paperbench/) · [Science One Framework](https://research.google/blog/science-one-framework-a-verifiable-autonomous-research-framework-via-chain-of-evidence/)
+
+### 设备与探索
+
+沿用《Agentic Research 方法》第 5–10 节关于分阶段证据、真实依赖、就绪等待和探索空间的原则，结合 Slurm 回填调度对预约与时限的处理。离线预演脚本采用按优先顺序的单轮匹配，解决“灵活任务占了唯一适合另一任务的设备”这一具体冲突。研究优先级、容量估计、任务认领与持续调度由实际工作流负责。[Slurm 调度文档](https://slurm.schedmd.com/sched_config.html)
+
+## 2.0.0 的十项科研技能来源
+
 这份记录对应 2026 年 11 月 16 日集成十项来源时的版本 2.0.0。表中的来源版本与模拟验证结果均为当时的记录。
 
 本轮通过 GitHub 连接器读取并保存十项技能的入口文件及十四份相关参考的本地快照，核对了入口文件与仓库提交的对应关系。按对科研决策的帮助筛选，仓库 Stars 不用于能力排序。分析的是所列技能和相关参考，不等于验证整个仓库的实现、运行成功率或科研效果。

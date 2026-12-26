@@ -1,4 +1,4 @@
 interface:
   display_name: "科研决策"
-  short_description: "从方向探索到机制设计与实验取舍，减少过早否决，让科研判断有据可行"
-  default_prompt: "请使用 $research-decision 根据当前研究阶段提炼问题、深化构想或分析结果，给出有依据的取舍与最值得投入的下一步验证。"
+  short_description: "逐项判断创新，安排多智能体分工与设备探索，明确继续、修订或停止的依据"
+  default_prompt: "请用 $research-decision 根据现有证据和资源决定下一步，指出值得验证的创新、可以并行的工作和会让判断改变的结果。"
